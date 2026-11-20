@@ -263,7 +263,6 @@ input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-an
 <div id="gate" class="gate hidden"><div class="gbox"><div class="gph"><div class="t"><div class="o">Administración Portuaria Bluff</div><div class="h">Control de Operaciones de Dragado</div></div></div><div class="gin" id="gBody"></div></div></div>
 <div id="updBanner" class="updbar hidden"><span>Hay una nueva versión de la App</span><button class="btn acc sm" id="updBtn">Actualizar</button></div>
 <header class="topbar">
-  <button class="menubtn" id="menuBtn" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="brand">
     <img class="logo" src="icono-192.png" alt="Draga Rama Kay" width="36" height="36">
     <div style="min-width:0"><div class="t1">Administración Portuaria Bluff</div><div class="t2">Control de Operaciones de Dragado</div></div>
@@ -483,7 +482,7 @@ $('#mX').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target
 function confirmar(title,msg,okText,fn){openModal(title,`<p style="margin:0">${msg}</p>`,[{t:'Cancelar',c:'sec'},{t:okText,c:'dan',fn}])}
 
 /* ============ Datos: GitHub cifrado + firmas digitales ============ */
-const APP_VER='2026.11.11-1';
+const APP_VER='2026.11.19-1';
 const DEF_REPO={o:'jesiahm2324-gif',rp:'control-dragado-apbb'};
 const APP_URL=(location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):`https://${DEF_REPO.o}.github.io/${DEF_REPO.rp}/`);
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -620,7 +619,7 @@ function route(){let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='ini
   render(true);window.scrollTo(0,0)}
 function applyRoleUI(){$$('[data-need]').forEach(el=>{const n=el.dataset.need;el.classList.toggle('hidden',n==='admin'?!S.isAdmin:!S.canWrite)})}
 function closeSide(){$('#side').classList.remove('open');$('#scrim').classList.remove('open')}
-$('#menuBtn').onclick=()=>{$('#side').classList.toggle('open');$('#scrim').classList.toggle('open')};
+
 $('#bnMenu').onclick=e=>{e.preventDefault();$('#side').classList.add('open');$('#scrim').classList.add('open')};
 $('#scrim').onclick=closeSide;
 window.addEventListener('hashchange',route);
